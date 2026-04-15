@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abir — 01.05.2026 | Nayara Al-Yamama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --apricot: #F4C2A1;
+            --apricot-light: #FADBC4;
+            --apricot-deep: #E8A87C;
+            --off-white: #FAF7F2;
+            --cream: #F5EDE3;
+            --watermelon: #E8927C;
+            --coral: #D4766A;
+            --pink-coral: #E8A090;
+            --sand: #E6D5C3;
+            --taupe: #B8A090;
+            --text-dark: #5A4A42;
+            --text-light: #8B7B6B;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', 'Noto Naskh Arabic', serif;
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, 
+                var(--off-white) 0%, 
+                var(--apricot-light) 30%, 
+                var(--apricot) 60%, 
+                var(--watermelon) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(232,146,124,0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(244,194,161,0.3) 0%, transparent 50%);
+            animation: breathe 8s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            animation: fadeInUp 1.8s ease-out;
+            padding: 2rem;
+        }
+
+        .client-name {
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            text-shadow: 3px 3px 6px rgba(90,74,66,0.1);
+        }
+
+        .date-display {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 300;
+            letter-spacing: 0.6em;
+            color: var(--coral);
+            margin: 2rem 0;
+            position: relative;
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+        }
+
+        .venue {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--taupe);
+            margin-top: 1rem;
+            letter-spacing: 0.2em;
+        }
+
+        .venue-arabic {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 2rem;
+            margin-top: 0.5rem;
+            color: var(--watermelon);
+        }
+
+        /* Credits Section */
+        .credits-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(to bottom, var(--cream), var(--off-white));
+            text-align: center;
+        }
+
+        .credit-item {
+            margin: 2rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .credit-item:nth-child(1) { animation-delay: 0.2s; }
+        .credit-item:nth-child(2) { animation-delay: 0.4s; }
+
+        .credit-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.3em;
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .credit-name {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            letter-spacing: 0.15em;
+        }
+
+        .divider {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, var(--apricot), transparent);
+            margin: 2rem auto;
+        }
+
+        /* Color Palette Section */
+        .palette-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, 
+                var(--off-white) 0%, 
+                var(--apricot-light) 50%, 
+                var(--apricot) 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.2em;
+            color: var(--text-dark);
+        }
+
+        .palette-subtitle-arabic {
+            font-family: 'Noto Naskh Arabic', serif;
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--watermelon);
+            margin-bottom: 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        .palette-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+        }
+
+        .color-card {
+            flex: 1;
+            min-width: 200px;
+            max-width: 280px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .color-card:hover {
+            transform: translateY(-15px);
+        }
+
+        .color-swatch {
+            width: 100%;
+            height: 200px;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(212,118,106,0.2);
+            transition: all 0.4s ease;
+            border: 8px solid var(--off-white);
+        }
+
+        .color-card:hover .color-swatch {
+            box-shadow: 0 30px 60px rgba(212,118,106,0.3);
+            transform: scale(1.08);
+        }
+
+        .color-swatch::after {
+            content: 'نسخ';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.95);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            color: var(--text-dark);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .color-card:hover .color-swatch::after {
+            opacity: 1;
+        }
+
+        .color-name-arabic {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: var(--text-dark);
+        }
+
+        .color-name-en {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .color-hex {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: var(--taupe);
+            letter-spacing: 0.1em;
+        }
+
+        /* Flower Showcase Section */
+        .flower-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, 
+                var(--cream) 0%, 
+                var(--apricot-light) 50%, 
+                var(--pink-coral) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flower-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(244,194,161,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .flower-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flower-card {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(90,74,66,0.1);
+            transition: all 0.4s ease;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(90,74,66,0.15);
+        }
+
+        .flower-swatch {
+            width: 100%;
+            height: 150px;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        .flower-name-arabic {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .flower-name-en {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            color: var(--text-light);
+        }
+
+        /* Moodboard Grid */
+        .moodboard-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(to bottom, 
+                var(--apricot) 0%, 
+                var(--watermelon) 50%, 
+                var(--coral) 100%);
+        }
+
+        .masonry-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--off-white);
+            box-shadow: 0 15px 35px rgba(90,74,66,0.15);
+            transition: all 0.5s ease;
+        }
+
+        .masonry-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(90,74,66,0.25);
+        }
+
+        .masonry-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: contrast(98%) saturate(95%) brightness(102%);
+            transition: all 0.5s ease;
+        }
+
+        .masonry-item:hover img {
+            filter: contrast(102%) saturate(100%) brightness(105%);
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, 
+                rgba(90,74,66,0.9) 0%, 
+                rgba(90,74,66,0.4) 60%,
+                transparent 100%);
+            color: var(--off-white);
+            padding: 3rem 1.5rem 1.5rem;
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .masonry-item:hover .image-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, 
+                var(--coral) 0%, 
+                var(--watermelon) 50%, 
+                var(--apricot-deep) 100%);
+            color: var(--off-white);
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.4em;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-venue {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-line {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--off-white), transparent);
+            margin: 2rem auto;
+        }
+
+        .footer-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.9;
+            letter-spacing: 0.15em;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, var(--watermelon), var(--coral));
+            color: var(--off-white);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 1.1rem;
+            box-shadow: 0 15px 40px rgba(212,118,106,0.4);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Decorative Elements */
+        .petal {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, var(--apricot-light) 0%, transparent 70%);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.3;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .petal:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .petal:nth-child(2) { top: 20%; right: 15%; animation-delay: 3s; }
+        .petal:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 6s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="hero-content">
+            <h1 class="client-name">ABIR</h1>
+            <div class="date-display">01 . 05 . 2026</div>
+            <div class="venue">Nayara Al-Yamama</div>
+            <div class="venue-arabic">نَيَارَة اليَمَامَة</div>
+        </div>
+    </section>
+
+    <!-- Credits Section -->
+    <section class="credits-section">
+        <div class="credit-item">
+            <div class="credit-label">Wedding Planner</div>
+            <div class="credit-name">Mohamed Tounsi</div>
+        </div>
+        <div class="divider"></div>
+        <div class="credit-item">
+            <div class="credit-label">The Bride</div>
+            <div class="credit-name">Abir</div>
+        </div>
+    </section>
+
+    <!-- Color Palette Section -->
+    <section class="palette-section">
+        <h2 class="section-title fade-in">Color Palette</h2>
+        <div class="palette-subtitle-arabic fade-in">ألوان الزفاف المختارة</div>
+        
+        <div class="palette-container">
+            <div class="color-card fade-in" onclick="copyColor('#F4C2A1')">
+                <div class="color-swatch" style="background: radial-gradient(circle at 30% 30%, #FADBC4, #F4C2A1, #E8A87C);"></div>
+                <div class="color-name-arabic">مشمشي</div>
+                <div class="color-name-en">Apricot / Peach</div>
+                <div class="color-hex">#F4C2A1</div>
+            </div>
+            <div class="color-card fade-in" onclick="copyColor('#FAF7F2')">
+                <div class="color-swatch" style="background: radial-gradient(circle at 30% 30%, #FFFFFF, #FAF7F2, #F5EDE3);"></div>
+                <div class="color-name-arabic">اوف وايت</div>
+                <div class="color-name-en">Off White / Cream</div>
+                <div class="color-hex">#FAF7F2</div>
+            </div>
+            <div class="color-card fade-in" onclick="copyColor('#E8927C')">
+                <div class="color-swatch" style="background: radial-gradient(circle at 30% 30%, #F4A090, #E8927C, #D4766A);"></div>
+                <div class="color-name-arabic">خربزي</div>
+                <div class="color-name-en">Watermelon / Coral</div>
+                <div class="color-hex">#E8927C</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flower Showcase Section -->
+    <section class="flower-section">
+        <h2 class="section-title fade-in">Floral Selection</h2>
+        <div class="palette-subtitle-arabic fade-in">ألوان الزهور المختارة</div>
+        
+        <div class="flower-grid">
+            <div class="flower-card fade-in">
+                <div class="flower-swatch" style="background: linear-gradient(135deg, #FADBC4, #F4C2A1, #E8A87C);"></div>
+                <div class="flower-name-arabic">مشمشي</div>
+                <div class="flower-name-en">Apricot Blossoms</div>
+            </div>
+            <div class="flower-card fade-in">
+                <div class="flower-swatch" style="background: linear-gradient(135deg, #FFFFFF, #FAF7F2, #F5EDE3);"></div>
+                <div class="flower-name-arabic">اوف وايت</div>
+                <div class="flower-name-en">Cream Roses / White Peonies</div>
+            </div>
+            <div class="flower-card fade-in">
+                <div class="flower-swatch" style="background: linear-gradient(135deg, #F4A090, #E8927C, #D4766A);"></div>
+                <div class="flower-name-arabic">خربزي</div>
+                <div class="flower-name-en">Coral Peonies / Watermelon Roses</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moodboard Grid -->
+    <section class="moodboard-section">
+        <h2 class="section-title fade-in">Visual Journey</h2>
+        <div class="masonry-grid">
+            <div class="masonry-item fade-in">
+                <img src="https://imgur.com/UqmsnHW.jpg" alt="Moment 1">
+                <div class="image-caption">بداية الحلم</div>
+            </div>
+            <div class="masonry-item fade-in">
+                <img src="https://imgur.com/dTORERR.jpg" alt="Moment 2">
+                <div class="image-caption">لحظات السعادة</div>
+            </div>
+            <div class="masonry-item fade-in">
+                <img src="https://imgur.com/A96zElE.jpg" alt="Moment 3">
+                <div class="image-caption">جمال النقاء</div>
+            </div>
+            <div class="masonry-item fade-in">
+                <img src="https://imgur.com/1rqvGEG.jpg" alt="Moment 4">
+                <div class="image-caption">أناقة الطبيعة</div>
+            </div>
+            <div class="masonry-item fade-in">
+                <img src="https://imgur.com/eiW9WvZ.jpg" alt="Moment 5">
+                <div class="image-caption">تفاصيل الحب</div>
+            </div>
+            <div class="masonry-item fade-in">
+                <img src="https://imgur.com/YXFlgR2.jpg" alt="Moment 6">
+                <div class="image-caption">نور الصباح</div>
+            </div>
+            <div class="masonry-item fade-in">
+                <img src="https://imgur.com/WNTmPfh.jpg" alt="Moment 7">
+                <div class="image-caption">رقة اللحظات</div>
+            </div>
+            <div class="masonry-item fade-in">
+                <img src="https://imgur.com/Bavg5Xx.jpg" alt="Moment 8">
+                <div class="image-caption">سكينة القلب</div>
+            </div>
+            <div class="masonry-item fade-in">
+                <img src="https://imgur.com/9asAuig.jpg" alt="Moment 9">
+                <div class="image-caption">إلى الأبد</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-date">01 . 05 . 2026</div>
+            <div class="footer-venue">نَيَارَة اليَمَامَة</div>
+            <div class="footer-line"></div>
+            <div class="footer-text">A Celebration of Love & Beauty</div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">تم نسخ اللون!</div>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Copy color functionality
+        function copyColor(hex) {
+            navigator.clipboard.writeText(hex).then(() => {
+                showToast(`تم نسخ اللون ${hex}`);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
